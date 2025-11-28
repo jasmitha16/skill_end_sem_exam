@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Live Search</title>
+
+    <!-- ===== CSS ===== -->
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 20px 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.15);
+            width: 320px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        #searchInput:focus {
+            border-color: #007bff;
+        }
+
+        ul {
+            list-style: none;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        li {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        li span.roll {
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .no-result {
+            text-align: center;
+            padding: 8px;
+            color: #999;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student List</h2>
+
+    <!-- Search box -->
+    <input type="text" id="searchInput"
+           placeholder="Search by name or roll no">
+
+    <!-- Student list -->
+    <ul id="studentList">
+        <li><span class="roll">101</span> Ravi Kumar</li>
+        <li><span class="roll">102</span> Sai Jasmitha</li>
+        <li><span class="roll">103</span> Anjali Reddy</li>
+        <li><span class="roll">104</span> Kiran Kumar</li>
+        <li><span class="roll">105</span> Manoj Varma</li>
+    </ul>
+
+    <div class="no-result" id="noResult">No students found</div>
+</div>
+
+<!-- ===== JavaScript for live filter ===== -->
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const studentList = document.getElementById("studentList");
+    const noResult = document.getElementById("noResult");
+    const items = studentList.getElementsByTagName("li");
+
+    searchInput.addEventListener("keyup", function () {
+        const query = this.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        for (let i = 0; i < items.length; i++) {
+            const text = items[i].textContent.toLowerCase();
+            if (text.includes(query)) {
+                items[i].style.display = "";
+                visibleCount++;
+            } else {
+                items[i].style.display = "none";
+            }
+        }
+
+        // show/hide "no result"
+        noResult.style.display = visibleCount === 0 ? "block" : "none";
+    });
+</script>
+
+</body>
+</html>
